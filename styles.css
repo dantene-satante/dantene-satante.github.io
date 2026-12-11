@@ -1,0 +1,198 @@
+/* Fonti e approfondimenti — @dantene_satante
+   Estetica pergamena sobria: crema chiaro, inchiostro marrone, serif di sistema.
+   Nessun JavaScript, nessun servizio esterno, nessun font da CDN. */
+
+:root {
+  --pergamena: #e4d0b0;        /* crema della pergamena */
+  --pergamena-chiara: #f2e8d3; /* carta interna */
+  --inchiostro: #3a2a16;       /* marrone caldo del testo */
+  --titolo: #38250f;           /* marrone scuro dei titoli */
+  --accento: #5a3d1e;          /* marrone per link e dettagli */
+  --riga: #b39a72;             /* divisori */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pergamena);
+  color: var(--inchiostro);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+a { color: var(--accento); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover, a:focus { color: var(--titolo); }
+
+.contenitore {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* Testata */
+header.sito {
+  text-align: center;
+  padding: 2rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--riga);
+  margin-bottom: 2rem;
+}
+header.sito .occhiello {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accento);
+}
+header.sito h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--titolo);
+}
+header.sito .motto-titolo {
+  margin: 0.5rem 0 0;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+nav.principale { margin-top: 1.25rem; font-size: 0.95rem; }
+nav.principale a { margin: 0 0.6rem; }
+nav.principale a[aria-current="page"] { color: var(--titolo); font-weight: bold; text-decoration: none; }
+
+/* Titoli e testo */
+h2 {
+  color: var(--titolo);
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 2.25rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--riga);
+}
+h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+h3 { color: var(--titolo); font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+p { margin: 0 0 0.9rem; }
+
+.titolo-latino {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--titolo);
+  margin: 0.5rem 0 0;
+}
+.sottotitolo-latino { text-align: center; font-style: italic; margin: 0.25rem 0 1rem; }
+.data-luogo { text-align: center; font-size: 0.95rem; color: var(--accento); margin: 0 0 1.5rem; }
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--riga);
+  background: var(--pergamena-chiara);
+  font-style: italic;
+}
+blockquote cite { display: block; margin-top: 0.4rem; font-style: normal; font-size: 0.9rem; }
+
+/* Schede */
+.scheda {
+  background: var(--pergamena-chiara);
+  border: 1px solid var(--riga);
+  padding: 1.25rem 1.4rem;
+  margin: 1.25rem 0;
+}
+.scheda h2, .scheda h3 { border-top: 0; padding-top: 0; margin-top: 0; }
+.scheda .etichetta {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accento);
+}
+.scheda .domanda { font-size: 1.25rem; color: var(--titolo); margin: 0.5rem 0; }
+.motto {
+  text-align: center;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--titolo);
+  margin: 2rem 0;
+}
+.motto::before, .motto::after { content: "◆"; font-size: 0.7rem; color: var(--riga); padding: 0 0.75rem; vertical-align: middle; }
+
+/* Liste */
+ol.fontes { padding-left: 1.4rem; }
+ol.fontes li { margin-bottom: 0.6rem; }
+ol.fontes li .fonte { font-style: italic; font-size: 0.92rem; }
+ul.fonti { padding-left: 1.2rem; }
+ul.fonti li { margin-bottom: 0.55rem; }
+ul.regole { padding-left: 1.2rem; }
+ul.regole li { margin-bottom: 0.6rem; }
+ul.non-affermiamo { padding-left: 1.2rem; }
+ul.non-affermiamo li { margin-bottom: 0.5rem; }
+
+/* Numeri */
+.numeri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+.numeri li {
+  flex: 1 1 8rem;
+  background: var(--pergamena-chiara);
+  border: 1px solid var(--riga);
+  padding: 0.75rem;
+  text-align: center;
+}
+.numeri strong { display: block; font-size: 1.5rem; color: var(--titolo); }
+.numeri span { font-size: 0.85rem; }
+
+/* Cronologia */
+.cronologia { list-style: none; padding: 0; margin: 1rem 0; }
+.cronologia li { margin-bottom: 0.9rem; padding-left: 0; }
+.cronologia time { font-weight: bold; color: var(--titolo); }
+
+/* Archivio */
+.elenco-voci { list-style: none; padding: 0; }
+.elenco-voci li {
+  background: var(--pergamena-chiara);
+  border: 1px solid var(--riga);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.elenco-voci .data { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accento); margin: 0; }
+.elenco-voci h3 { margin: 0.25rem 0 0.4rem; }
+.elenco-voci p { margin-bottom: 0.5rem; }
+
+/* Navigazione tra voci */
+.nav-voci {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--riga);
+  font-size: 0.95rem;
+}
+
+/* Piè di pagina */
+footer.sito {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--riga);
+  text-align: center;
+  font-size: 0.92rem;
+}
+footer.sito .appuntamenti { margin: 0 0 0.5rem; }
+footer.sito .teaser { font-style: italic; margin: 0 0 0.5rem; }
+footer.sito .nota { color: var(--accento); font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  header.sito h1 { font-size: 1.6rem; }
+  .titolo-latino { font-size: 1.35rem; }
+  .contenitore { padding: 0 1rem 2.5rem; }
+  .numeri li { flex-basis: 45%; }
+}
