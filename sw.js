@@ -4,13 +4,14 @@
    si torna alla home. Quando si aggiunge una voce, aumentare
    CACHE_NAME (es. "fonti-v2") così l'aggiornamento raggiunge tutti. */
 
-const CACHE_NAME = "fonti-v3";
+const CACHE_NAME = "fonti-v4";
 
 const DA_CACHE = [
   "/",
   "/index.html",
   "/archivio.html",
   "/metodo.html",
+  "/voci/2026-12-15-venera-7.html",
   "/voci/2026-12-14-amundsen.html",
   "/voci/2026-12-13-celestino-v.html",
   "/voci/2026-12-12-marconi.html",
